@@ -1,0 +1,25 @@
+<svg width="240" height="240" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="grad1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1F4F8B"/>
+      <stop offset="100%" stop-color="#F5A623"/>
+    </linearGradient>
+    <linearGradient id="grad2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="208" height="208" rx="40" fill="#1F4F8B"/>
+  <path d="M74 64C74 62.3431 75.3431 61 77 61H163C164.657 61 166 62.3431 166 64V176C166 177.657 164.657 179 163 179H77C75.3431 179 74 177.657 74 176V64Z" fill="url(#grad2)"/>
+  <path d="M88 83L115 107L142 83" stroke="#1F4F8B" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M96 113L116 133L144 106" stroke="#1F4F8B" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M104 146H136" stroke="#1F4F8B" stroke-width="10" stroke-linecap="round"/>
+  <path d="M72 122H80" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+  <path d="M160 122H168" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+  <path d="M72 148H80" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+  <g transform="translate(34 170)">
+    <text x="0" y="0" fill="#ffffff" font-family="Inter, sans-serif" font-size="24" font-weight="800">GIT</text>
+  </g>
+  <circle cx="156" cy="72" r="24" fill="url(#grad1)"/>
+  <path d="M149 68L156 76L167 62" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
