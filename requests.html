@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admission Requests | Gyan Institute of Technology</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17212b;
+      --muted: #62707d;
+      --paper: #f5f7f3;
+      --panel: #ffffff;
+      --line: #dce4df;
+      --brand: #0b6870;
+      --brand-dark: #084b51;
+      --accent: #e6a23c;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background: radial-gradient(circle at 90% 0%, #d9ece7 0, transparent 34%), var(--paper);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    .page-header {
+      padding: 28px max(24px, calc((100vw - 1080px) / 2));
+      color: white;
+      background: var(--brand-dark);
+    }
+    .header-inner, main { max-width: 1080px; margin: 0 auto; }
+    .header-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .brand { margin: 0; font-size: 1.35rem; font-weight: bold; }
+    .back-link { color: white; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    main { padding: 64px 24px 80px; }
+    .eyebrow { color: var(--brand); font: 700 .78rem/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { max-width: 650px; margin: 10px 0 12px; font-size: clamp(2.2rem, 5vw, 4.5rem); line-height: .98; }
+    .intro { max-width: 620px; margin: 0 0 38px; color: var(--muted); font: 1rem/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .count { color: var(--muted); font-size: .9rem; }
+    button { border: 0; padding: 11px 16px; color: white; background: #b44836; border-radius: 4px; cursor: pointer; font-weight: 700; }
+    button:hover { background: #8e3527; }
+    .requests-list { display: grid; gap: 12px; }
+    .request-card { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(220px, 1.5fr) minmax(180px, 1fr); gap: 20px; padding: 22px; background: var(--panel); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
+    .request-card h2 { margin: 0 0 6px; font-size: 1.2rem; }
+    .request-card p { margin: 0; color: var(--muted); font: .95rem/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .request-card strong { display: block; margin-bottom: 4px; color: var(--ink); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; }
+    .empty-state { padding: 44px 24px; text-align: center; color: var(--muted); background: var(--panel); border: 1px dashed var(--line); font: 1rem/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    @media (max-width: 700px) {
+      .header-inner, .toolbar { align-items: flex-start; flex-direction: column; }
+      main { padding-top: 42px; }
+      .request-card { grid-template-columns: 1fr; gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header">
+    <div class="header-inner">
+      <p class="brand">Gyan Institute of Technology</p>
+      <a class="back-link" href="index.html">Back to website</a>
+    </div>
+  </header>
+  <main>
+    <span class="eyebrow">Admissions desk</span>
+    <h1>Saved admission requests</h1>
+    <p class="intro">Review the inquiries submitted from this browser. New requests will appear here immediately after submission.</p>
+    <div class="toolbar">
+      <span class="count" id="requestCount"></span>
+      <button id="clearRequests" type="button">Clear all requests</button>
+    </div>
+    <section class="requests-list" id="requestsList" aria-live="polite"></section>
+  </main>
+  <script>
+    const requestsStorageKey = "gitAdmissionRequests";
+    const requestCount = document.getElementById("requestCount");
+    const requestsList = document.getElementById("requestsList");
+    const clearRequestsButton = document.getElementById("clearRequests");
+
+    function getSavedRequests() {
+      try {
+        const savedRequests = JSON.parse(localStorage.getItem(requestsStorageKey));
+        return Array.isArray(savedRequests) ? savedRequests : [];
+      } catch (error) {
+        return [];
+      }
+    }
+
+    function renderRequests() {
+      const requests = getSavedRequests().reverse();
+      requestCount.textContent = `${requests.length} request${requests.length === 1 ? "" : "s"} saved`;
+      clearRequestsButton.hidden = requests.length === 0;
+
+      if (requests.length === 0) {
+        requestsList.innerHTML = '<div class="empty-state">No admission requests have been submitted yet.</div>';
+        return;
+      }
+
+      requestsList.innerHTML = requests.map((request) => {
+        const submittedDate = new Date(request.submittedAt).toLocaleString();
+        return `<article class="request-card">
+          <div><strong>Name</strong><h2>${escapeHtml(request.name)}</h2></div>
+          <p><strong>Email</strong>${escapeHtml(request.email)}</p>
+          <p><strong>Role interest</strong>${escapeHtml(request.roleInterest)}<br><small>Submitted ${escapeHtml(submittedDate)}</small></p>
+        </article>`;
+      }).join("");
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>'"]/g, (character) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", "\"": "&quot;"
+      })[character]);
+    }
+
+    clearRequestsButton.addEventListener("click", () => {
+      localStorage.removeItem(requestsStorageKey);
+      renderRequests();
+    });
+
+    renderRequests();
+  </script>
+</body>
+</html>
